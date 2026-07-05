@@ -1,6 +1,8 @@
 from src.utils.spark_session import get_spark_session
 from src.ingestion.reader import (read_customers,read_orders)
 from src.transformation.customer_orders import customer_order_summary
+from src.ingestion.loader import write_parquet
+from config.paths import S3_GOLD_PATH
 
 
 def run_pipeline():
@@ -31,11 +33,19 @@ def run_pipeline():
     customer_orders_df = customer_order_summary(
     customers_df,
     orders_df
-)
+    )
 
     print("\nCustomer Order Summary")
 
     customer_orders_df.show(10, truncate=False)
+
+    
+    write_parquet(
+    customer_orders_df,
+    S3_GOLD_PATH
+   )
+    
+    print("\nCustomer Order Summary written successfully!")
     
 
 
