@@ -8,20 +8,21 @@ def get_spark_session():
     """
 
     spark = (
-        SparkSession.builder
-        .appName("E-Commerce Data Pipeline")
-        .master("local[*]")
-        .config(
-        "spark.jars.packages",
-        "org.apache.hadoop:hadoop-aws:3.4.2"
-        )
-        .config("spark.hadoop.fs.s3a.impl",
-        "org.apache.hadoop.fs.s3a.S3AFileSystem")
-
-        .config("spark.hadoop.fs.s3a.aws.credentials.provider",
-        "software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider")
-        .getOrCreate()
+    SparkSession.builder
+    .appName("E-Commerce Data Pipeline")
+    .master("local[1]")
+    .config("spark.driver.memory", "512m")
+    .config("spark.executor.memory", "512m")
+    .config("spark.sql.shuffle.partitions", "2")
+    .config("spark.ui.enabled", "false")
+.config("spark.eventLog.enabled", "false")
+    .config(
+        "spark.hadoop.fs.s3a.impl",
+        "org.apache.hadoop.fs.s3a.S3AFileSystem"
     )
+    .getOrCreate()
+)
+
 
     spark.sparkContext.setLogLevel("ERROR")
 
@@ -53,3 +54,4 @@ if __name__ == "__main__":
     print("PySpark Package Version :", pyspark.__version__)
     print("Spark Runtime Version   :", spark.version)
     print("PySpark Package Location:", pyspark.__file__)
+
